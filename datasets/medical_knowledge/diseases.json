@@ -1,0 +1,17 @@
+[
+  {
+    "disease": "Migraine",
+    "symptoms": ["headache","nausea","light sensitivity"],
+    "specialty": "Neurology"
+  },
+  {
+    "disease": "Heart Attack",
+    "symptoms": ["chest pain","shortness of breath","nausea"],
+    "specialty": "Cardiology"
+  },
+  {
+    "disease": "Eczema",
+    "symptoms": ["skin rash","itching","dry skin"],
+    "specialty": "Dermatology"
+  }
+]

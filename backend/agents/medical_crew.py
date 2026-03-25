@@ -1,22 +1,28 @@
-from crewai import Crew, Process
-from backend.agents.tasks import create_tasks
+from backend.tools.drlogy_scraper import DrlogyScraper
+from backend.core.ollama_client import OllamaClient
 
 
 class MedicalCrew:
 
-    def run(self, user_input):
+    def __init__(self):
+        self.llm = OllamaClient()
+        self.scraper = DrlogyScraper()
 
-        tasks = create_tasks(user_input)
+    def run(self, input_text, location):
 
-        crew = Crew(
-            agents=[t.agent for t in tasks],
-            tasks=tasks,
+        # 1️⃣ Extract symptoms
+        symptoms_prompt = f"Extract key symptoms from: {input_text}"
+        symptoms = self.llm.invoke_model(symptoms_prompt)
 
-            process=Process.sequential,
+        # 2️⃣ Predict specialty
+        specialty_prompt = f"Symptoms: {symptoms}. Which medical specialist?"
+        specialty = self.llm.invoke_model(specialty_prompt)
 
-            verbose=True
-        )
+        # 3️⃣ Fetch doctors
+        doctors = self.scraper.search(specialty, location)
 
-        result = crew.kickoff()
-
-        return result
+        return {
+            "symptoms": symptoms,
+            "specialty": specialty,
+            "doctors": doctors
+        }

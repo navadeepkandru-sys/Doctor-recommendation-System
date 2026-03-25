@@ -3,17 +3,13 @@ from backend.services.symptom_service import SymptomService
 
 router = APIRouter()
 
-symptom_service = SymptomService()
+service = SymptomService()
 
 
 @router.post("/analyze")
-def analyze_symptoms(data: dict):
+def analyze(data: dict):
 
-    text = data.get("symptoms")
+    symptoms = data.get("symptoms")
+    location = data.get("location", "Chennai")
 
-    result = symptom_service.process_symptoms(text)
-
-    return {
-        "input": text,
-        "analysis": result
-    }
+    return service.analyze(symptoms, location) 
